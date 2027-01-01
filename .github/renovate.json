@@ -1,0 +1,17 @@
+{
+  "extends": ["github>ryo246912/renovate-config"],
+  "packageRules": [
+    {
+      "matchManagers": ["github-actions"],
+      "pinDigests": false
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["workflow"],
+      "pinDigests": true
+    }
+  ],
+  "constraints": {
+    "ghActionsLock": "v0.5.1"
+  }
+}
