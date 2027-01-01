@@ -32,12 +32,12 @@ lazychezmoi [flags]
 
 ### Flags
 
-| Flag | Default | Description |
-|------|---------|-------------|
-| `--source` | auto | chezmoi source directory |
-| `--destination` | `$HOME` | chezmoi destination directory |
-| `--exclude` | | Comma-separated types to exclude (e.g. `templates,scripts`) |
-| `--chezmoi-bin` | `chezmoi` | Path to chezmoi binary |
+| Flag            | Default   | Description                                                 |
+| --------------- | --------- | ----------------------------------------------------------- |
+| `--source`      | auto      | chezmoi source directory                                    |
+| `--destination` | `$HOME`   | chezmoi destination directory                               |
+| `--exclude`     |           | Comma-separated types to exclude (e.g. `templates,scripts`) |
+| `--chezmoi-bin` | `chezmoi` | Path to chezmoi binary                                      |
 
 ### Modes
 
@@ -46,27 +46,27 @@ lazychezmoi [flags]
 
 ### Keybindings
 
-| Key | Action |
-|-----|--------|
-| `j` / `↓` | Move down |
-| `k` / `↑` | Move up |
-| `enter` | Expand or collapse the selected directory |
-| `/` | Start filter input for the file tree |
-| `h` / `l` | Focus `src` / `target` pane |
-| `tab` | Toggle diff focus |
-| `m` | Toggle `managed` / `all` mode |
-| `1` / `2` / `3` | Select apply source: `working tree` / `staged` / `HEAD` |
-| `space` | Toggle the current target in the apply queue (`managed` mode) |
-| `a` | Apply queued targets, or the current target if nothing is queued (`managed` mode) |
-| `i` | Run `chezmoi add` for the selected target: update source from target (`managed`) or start tracking the target (`all`) |
-| `d` | Delete the current unmanaged target after confirmation (`all` mode) |
-| `:` | Open the shell command prompt for the selected entry |
-| `e` | Open the focused `src` or `target` file in `$EDITOR` |
-| Mouse click / wheel | Focus the clicked pane; clicking or scrolling a `src` / `target` row also selects it |
-| `pgup` / `pgdn` / `g` / `G` | Scroll the focused diff |
-| `r` | Refresh file list |
-| `?` | Toggle help |
-| `q` / `ctrl+c` | Quit |
+| Key                         | Action                                                                                                                |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `j` / `↓`                   | Move down                                                                                                             |
+| `k` / `↑`                   | Move up                                                                                                               |
+| `enter`                     | Expand or collapse the selected directory                                                                             |
+| `/`                         | Start filter input for the file tree                                                                                  |
+| `h` / `l`                   | Focus `src` / `target` pane                                                                                           |
+| `tab`                       | Toggle diff focus                                                                                                     |
+| `m`                         | Toggle `managed` / `all` mode                                                                                         |
+| `1` / `2` / `3`             | Select apply source: `working tree` / `staged` / `HEAD`                                                               |
+| `space`                     | Toggle the current target in the apply queue (`managed` mode)                                                         |
+| `a`                         | Apply queued targets, or the current target if nothing is queued (`managed` mode)                                     |
+| `i`                         | Run `chezmoi add` for the selected target: update source from target (`managed`) or start tracking the target (`all`) |
+| `d`                         | Delete the current unmanaged target after confirmation (`all` mode)                                                   |
+| `:`                         | Open the shell command prompt for the selected entry                                                                  |
+| `e`                         | Open the focused `src` or `target` file in `$EDITOR`                                                                  |
+| Mouse click / wheel         | Focus the clicked pane; clicking or scrolling a `src` / `target` row also selects it                                  |
+| `pgup` / `pgdn` / `g` / `G` | Scroll the focused diff                                                                                               |
+| `r`                         | Refresh file list                                                                                                     |
+| `?`                         | Toggle help                                                                                                           |
+| `q` / `ctrl+c`              | Quit                                                                                                                  |
 
 ### Shell Command Context
 

@@ -6,9 +6,15 @@ on:
       - "v*"
   workflow_dispatch:
 
+permissions: {}
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   release:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
     defaults:
@@ -18,10 +24,11 @@ jobs:
       - uses: actions/checkout@v4.4.0
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-go@v5.6.0
         with:
           go-version-file: tools/lazychezmoi/go.mod
-          cache-dependency-path: tools/lazychezmoi/go.sum
+          cache: false
       - uses: goreleaser/goreleaser-action@v6.4.0
         with:
           distribution: goreleaser

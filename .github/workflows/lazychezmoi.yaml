@@ -12,14 +12,24 @@ on:
       - "tools/lazychezmoi/**"
       - ".github/workflows/lazychezmoi.yaml"
 
+permissions: {}
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: tools/lazychezmoi
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4.4.0
+        with:
+          persist-credentials: false
       - uses: actions/setup-go@v5.6.0
         with:
           go-version-file: tools/lazychezmoi/go.mod
