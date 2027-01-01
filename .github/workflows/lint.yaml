@@ -5,7 +5,7 @@ on:
   pull_request:
 permissions: {}
 concurrency:
-  group: lint-${{ github.ref }}
+  group: lint-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: false
 jobs:
   lint:
@@ -21,7 +21,7 @@ jobs:
       contents: read
       pull-requests: read
     outputs:
-      relevant: ${{ steps.paths.outputs.any_modified }}
+      relevant: ${{ (github.event_name == 'push' && github.event.forced) || steps.paths.outputs.any_modified }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -29,7 +29,9 @@ jobs:
           persist-credentials: false
       - uses: tj-actions/changed-files@v47.0.6
         id: paths
+        if: github.event_name != 'push' || !github.event.forced
         with:
+          output_renamed_files_as_deleted_and_added: true
           files: |
             tools/lazychezmoi/**
             .github/workflows/lint.yaml
