@@ -1,0 +1,62 @@
+name: lint
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions: {}
+concurrency:
+  group: lint-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: false
+jobs:
+  lint:
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: ryo246912/workflow/.github/workflows/lint.yml@f003a182b00cbb681e3b3c08ab7ffdba90836c5b # v1.1.1
+
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      relevant: ${{ (github.event_name == 'push' && github.event.forced) || steps.paths.outputs.any_modified }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: tj-actions/changed-files@v47.0.6
+        id: paths
+        if: github.event_name != 'push' || !github.event.forced
+        with:
+          output_renamed_files_as_deleted_and_added: true
+          files: |
+            tools/lazychezmoi/**
+            .github/workflows/lint.yaml
+
+  test:
+    needs: changes
+    if: needs.changes.outputs.relevant == 'true' && (github.event_name == 'push' || github.base_ref == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: tools/lazychezmoi
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5.6.0
+        with:
+          go-version-file: tools/lazychezmoi/go.mod
+          cache-dependency-path: tools/lazychezmoi/go.sum
+      - name: Build
+        run: go build ./...
+      - name: Test
+        run: go test ./...
+      - name: Vet
+        run: go vet ./...
